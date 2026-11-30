@@ -7,8 +7,8 @@ class Skill {
   const Skill({
     this.id,
     required this.name,
-    required this.short_description,
-    required this.skill_category
+    required this.shortDescription,
+    required this.skillCategory,
   });
 
   factory Skill.fromJson(Map<String, dynamic> json) =>
@@ -20,9 +20,9 @@ class Skill {
   final String name;
 
   @JsonKey(name: "short_desc")
-  final String short_description; 
+  final String shortDescription; 
 
-  final String skill_category;
+  final String skillCategory;
 
   Map<String, dynamic> toJson() => _$SkillToJson(this);
 }

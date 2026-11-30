@@ -10,7 +10,7 @@ class Education {
     this.year_end = "Present",
     required this.institution_name,
     required this.major,
-    this.activities = ""
+    this.activities = const [],
   });
 
   
@@ -28,8 +28,8 @@ class Education {
   final String institution_name;
   final String major;
 
-  @JsonKey(defaultValue: '')
-  final String activities;
+  @JsonKey(defaultValue: [])
+  final List<dynamic> activities;
 
   Map<String, dynamic> toJson() => _$EducationToJson(this);
 }

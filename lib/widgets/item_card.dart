@@ -1,6 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/data_list/education_list_screen.dart';
+import 'package:myportofolio_mobile/screens/data_list/skill_list_screen.dart';
 import 'package:myportofolio_mobile/screens/home_page.dart';
 
 import 'package:myportofolio_mobile/screens/form/project_form.dart';
@@ -61,6 +63,15 @@ class ItemCard extends StatelessWidget {
             }
           }
 
+          if (item.name == "Lihat Pendidikan") {
+            Navigator.push(
+              // ignore: duplicate_ignore
+              // ignore: use_build_context_synchronously
+              context, 
+              MaterialPageRoute(builder:(context) => EducationListScreen())
+            );
+          }
+
           if (item.name == "Tambah Skill") {
             final allowed = await ensureLoggedIn(context);
 
@@ -72,6 +83,15 @@ class ItemCard extends StatelessWidget {
                 )
               );
             }
+          }
+
+          if (item.name == "Lihat Skill") {
+            Navigator.push(
+              // ignore: duplicate_ignore
+              // ignore: use_build_context_synchronously
+              context, 
+              MaterialPageRoute(builder:(context) => SkillListScreen())
+            );
           }
           
           if (item.name == "Tambah Experience") {

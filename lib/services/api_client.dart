@@ -106,17 +106,28 @@ class ApiClient {
 
 
   // ============ SKILL ENDPOINTS ============
-  Future<List<Skill>> getSkills() async {
+  Future<Map<String, List<Skill>>> getSkills() async {
     final response = await _client.get(
-      _uri('/api/v1/educations/'),
+      _uri('/api/v1/skills/'),
       headers: const {'Accept': 'application/json'},
     );
+
     _ensureSuccess(response);
 
-    final decoded = jsonDecode(response.body) as List<dynamic>;
-    return decoded
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+
+    final hardskills = (decoded['hardskills'] as List<dynamic>? ?? [])
         .map((item) => Skill.fromJson(item as Map<String, dynamic>))
         .toList();
+
+    final softskills = (decoded['softskills'] as List<dynamic>? ?? [])
+        .map((item) => Skill.fromJson(item as Map<String, dynamic>))
+        .toList();
+
+    return {
+      'hardskills': hardskills,
+      'softskills': softskills,
+    };
   }
 
   Future<Skill> createSkill(
@@ -128,7 +139,7 @@ class ApiClient {
     //   and Authorization ('Token $token')
     // - body: jsonEncode(project.toJson())
     final response = await _client.post(
-      _uri('/api/v1/educations/'),
+      _uri('/api/v1/skills/'),
       headers: {
         'Accept' : 'application/json',
         'Content-Type': 'application/json; charset=UTF-8',
