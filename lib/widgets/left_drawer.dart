@@ -84,39 +84,53 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Tambah Data Edukasi'),
             // Navigasi ke halaman tambah proyek
-            onTap: () {
-              Navigator.pushReplacement(
-                context, 
-                MaterialPageRoute(
-                  builder: (context) => EducationFormPage()
-                )
-              );
+            onTap: () async {
+              final allowed = await ensureLoggedIn(context);
+
+              if (allowed) {
+                Navigator.pushReplacement(
+                  // ignore: use_build_context_synchronously
+                  context, 
+                  MaterialPageRoute(
+                    builder: (context) => EducationFormPage()
+                  )
+                );
+              }
             },
           ),
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Tambah Data Skill'),
             // Navigasi ke halaman tambah proyek
-            onTap: () {
-              Navigator.pushReplacement(
-                context, 
-                MaterialPageRoute(
-                  builder: (context) => SkillFormPage()
-                )
-              );
+            onTap: () async {
+              final allowed = await ensureLoggedIn(context);
+
+              if (allowed) {
+                Navigator.pushReplacement(
+                  // ignore: use_build_context_synchronously
+                  context, 
+                  MaterialPageRoute(
+                    builder: (context) => SkillFormPage()
+                  )
+                );
+              }
             },
           ),
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Tambah Data Pengalaman'),
             // Navigasi ke halaman tambah proyek
-            onTap: () {
-              Navigator.pushReplacement(
-                context, 
-                MaterialPageRoute(
-                  builder: (context) => ExperienceFormPage()
-                )
-              );
+            onTap: () async {
+              final allowed = await ensureLoggedIn(context);
+
+              if (allowed) {
+                Navigator.pushReplacement(
+                  context, 
+                  MaterialPageRoute(
+                    builder: (context) => ExperienceFormPage()
+                  )
+                );
+              }
             },
           ),
 

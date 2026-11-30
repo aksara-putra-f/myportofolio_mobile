@@ -27,22 +27,16 @@ class ItemCard extends StatelessWidget {
         // Aksi ketika kartu ditekan oleh pengguna.
         onTap: () async {
           if (item.name == "Tambah Proyek") {
-             final allowed = await ensureLoggedIn(context);
+              final allowed = await ensureLoggedIn(context);
 
-            if (!allowed) {
-              ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(content: Text("Harus login terlebih dahulu!"))
-              );
-            } else {
-              Navigator.push(
-                context, 
-                MaterialPageRoute(
-                  builder: (context) => ProjectFormPage()
-                )
-              );
-            }
+              if (allowed) {
+                Navigator.push(
+                  context, 
+                  MaterialPageRoute(
+                    builder: (context) => ProjectFormPage()
+                  )
+                );
+              }
           }
 
           if (item.name == "Lihat Proyek") {
@@ -55,30 +49,42 @@ class ItemCard extends StatelessWidget {
           }
 
           if (item.name == "Tambah Pendidikan") {
-            Navigator.push(
-              context, 
-              MaterialPageRoute(
-                builder: (context) => EducationFormPage()
-              )
-            );
+            final allowed = await ensureLoggedIn(context);
+
+            if (allowed) {
+              Navigator.push(
+                context, 
+                MaterialPageRoute(
+                  builder: (context) => EducationFormPage()
+                )
+              );
+            }
           }
 
           if (item.name == "Tambah Skill") {
-            Navigator.push(
-              context, 
-              MaterialPageRoute(
-                builder: (context) => SkillFormPage()
-              )
-            );
+            final allowed = await ensureLoggedIn(context);
+
+            if (allowed) {
+              Navigator.push(
+                context, 
+                MaterialPageRoute(
+                  builder: (context) => SkillFormPage()
+                )
+              );
+            }
           }
           
           if (item.name == "Tambah Experience") {
-            Navigator.push(
-              context, 
-              MaterialPageRoute(
-                builder: (context) => ExperienceFormPage()
-              )
-            );
+            final allowed = await ensureLoggedIn(context);
+
+            if (allowed) {
+              Navigator.push(
+                context, 
+                MaterialPageRoute(
+                  builder: (context) => ExperienceFormPage()
+                )
+              );
+            }
           }
         },
         child: Container(
