@@ -1,9 +1,15 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/home_page.dart';
+
 import 'package:myportofolio_mobile/screens/form/project_form.dart';
 import 'package:myportofolio_mobile/screens/form/education_form.dart';
 import 'package:myportofolio_mobile/screens/form/skill_form.dart';
 import 'package:myportofolio_mobile/screens/form/experience_form.dart';
+
+import 'package:myportofolio_mobile/screens/data_list/project_list_screen.dart';
+
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 
 class ItemCard extends StatelessWidget {
@@ -37,6 +43,15 @@ class ItemCard extends StatelessWidget {
                 )
               );
             }
+          }
+
+          if (item.name == "Lihat Proyek") {
+            Navigator.push(
+              // ignore: duplicate_ignore
+              // ignore: use_build_context_synchronously
+              context, 
+              MaterialPageRoute(builder:(context) => ProjectListScreen())
+            );
           }
 
           if (item.name == "Tambah Pendidikan") {
