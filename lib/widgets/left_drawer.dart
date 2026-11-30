@@ -69,14 +69,9 @@ class LeftDrawer extends StatelessWidget {
             onTap: () async {
               final allowed = await ensureLoggedIn(context);
 
-              if (!allowed) {
-                ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(content: Text("Harus login terlebih dahulu!"))
-                );
-              } else {
+              if (allowed) {
                 Navigator.pushReplacement(
+                  // ignore: use_build_context_synchronously
                   context, 
                   MaterialPageRoute(
                     builder: (context) => ProjectFormPage()
@@ -129,16 +124,26 @@ class LeftDrawer extends StatelessWidget {
             color: const Color.fromARGB(255, 203, 203, 203),
             thickness: 1.0,
           ),
+          SizedBox(
+            height: 20.0,
+          ),
 
           if (isLoggedIn)
-            ElevatedButton(
-              onPressed: () => context.read<AuthState>().logout(),
-              child: Text("Logout"),
+            Center(
+              child: OutlinedButton(
+                onPressed: () => context.read<AuthState>().logout(),
+                child: Text("Logout"),
+              ) 
             )
           else
-            ElevatedButton(
-              onPressed: () => LoginScreen(),
-              child: Text("Login"),
+            Center(
+              child: OutlinedButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => LoginScreen())
+                ),
+                child: Text("Login"),
+              ) 
             )
         ],
       ),

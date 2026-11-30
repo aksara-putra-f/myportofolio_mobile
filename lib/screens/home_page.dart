@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/login_screen.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:myportofolio_mobile/widgets/item_card.dart';
+import 'package:provider/provider.dart';
 
 class ItemHomepage {
   final String name;
@@ -47,6 +50,8 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
+
     return Scaffold(
       // AppBar menampilkan bagian atas dari tampilan app.
       appBar: AppBar(
@@ -232,17 +237,25 @@ class MyHomePage extends StatelessWidget {
                     thickness: 1.0,
                   ),
 
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(content: Text("Kamu telah menekan tombol Logout!"))
+                  if (isLoggedIn) 
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        context.read<AuthState>().logout();
+                      }, 
+                      label: Text("Logout"),
+                      icon: Icon(Icons.logout),
+                    )
+                  else
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => LoginScreen())
                         );
-                    }, 
-                    label: Text("Logout"),
-                    icon: Icon(Icons.logout),
-                  ),
+                      }, 
+                      label: Text("Login"),
+                      icon: Icon(Icons.login),
+                    )
                 ],
               ),
             )

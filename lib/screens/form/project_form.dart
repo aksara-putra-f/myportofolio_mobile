@@ -119,25 +119,6 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                 ),
               ),
 
-              // ===== Field Teknologi yang Digunakan Proyek =====
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    hintText: "Contoh: Flutter, Django, Figma",
-                    labelText: "Teknologi yang Digunakan",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(5.0),
-                    ),
-                  ),
-                  onChanged: (String? value) {
-                    setState(() {
-                      _technologies = value!;
-                    });
-                  },
-                ),
-              ),
-
               // ===== Field Link Proyek =====
               Padding(
                 padding: const EdgeInsets.all(8.0),
