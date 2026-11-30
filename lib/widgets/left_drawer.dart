@@ -4,12 +4,18 @@ import 'package:myportofolio_mobile/screens/form/project_form.dart';
 import 'package:myportofolio_mobile/screens/form/education_form.dart';
 import 'package:myportofolio_mobile/screens/form/skill_form.dart';
 import 'package:myportofolio_mobile/screens/form/experience_form.dart';
+import 'package:myportofolio_mobile/screens/login_screen.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
+import 'package:provider/provider.dart';
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
+
     return Drawer(
       child: ListView(
         children: [
@@ -60,13 +66,23 @@ class LeftDrawer extends StatelessWidget {
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Tambah Data Proyek'),
             // Navigasi ke halaman tambah proyek
-            onTap: () {
-              Navigator.pushReplacement(
-                context, 
-                MaterialPageRoute(
-                  builder: (context) => ProjectFormPage()
-                )
-              );
+            onTap: () async {
+              final allowed = await ensureLoggedIn(context);
+
+              if (!allowed) {
+                ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(content: Text("Harus login terlebih dahulu!"))
+                );
+              } else {
+                Navigator.pushReplacement(
+                  context, 
+                  MaterialPageRoute(
+                    builder: (context) => ProjectFormPage()
+                  )
+                );
+              }
             },
           ),
           ListTile(
@@ -108,6 +124,22 @@ class LeftDrawer extends StatelessWidget {
               );
             },
           ),
+
+          Divider(
+            color: const Color.fromARGB(255, 203, 203, 203),
+            thickness: 1.0,
+          ),
+
+          if (isLoggedIn)
+            ElevatedButton(
+              onPressed: () => context.read<AuthState>().logout(),
+              child: Text("Logout"),
+            )
+          else
+            ElevatedButton(
+              onPressed: () => LoginScreen(),
+              child: Text("Login"),
+            )
         ],
       ),
     );

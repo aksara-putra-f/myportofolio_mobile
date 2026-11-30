@@ -4,6 +4,7 @@ import 'package:myportofolio_mobile/screens/form/project_form.dart';
 import 'package:myportofolio_mobile/screens/form/education_form.dart';
 import 'package:myportofolio_mobile/screens/form/skill_form.dart';
 import 'package:myportofolio_mobile/screens/form/experience_form.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 
 class ItemCard extends StatelessWidget {
   final ItemHomepage item;
@@ -18,21 +19,24 @@ class ItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         // Aksi ketika kartu ditekan oleh pengguna.
-        onTap: () {
-          // Menampilkan SnackBar dengan pesan interaktif.
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!"))
-            );
-
+        onTap: () async {
           if (item.name == "Tambah Proyek") {
-            Navigator.push(
-              context, 
-              MaterialPageRoute(
-                builder: (context) => ProjectFormPage()
-              )
-            );
+             final allowed = await ensureLoggedIn(context);
+
+            if (!allowed) {
+              ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(content: Text("Harus login terlebih dahulu!"))
+              );
+            } else {
+              Navigator.push(
+                context, 
+                MaterialPageRoute(
+                  builder: (context) => ProjectFormPage()
+                )
+              );
+            }
           }
 
           if (item.name == "Tambah Pendidikan") {

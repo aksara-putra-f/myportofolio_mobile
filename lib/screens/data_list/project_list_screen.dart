@@ -96,6 +96,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                     onTap: () => ProjectDetailScreen(item),
                   )
                 );
+                return null;
               },
             )
           );

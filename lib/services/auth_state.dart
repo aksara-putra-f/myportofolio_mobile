@@ -25,7 +25,7 @@ class AuthState extends ChangeNotifier {
     // even if the server request fails.
     try {
       await _apiClient.logout(token: current);
-    } on ApiException catch (e) {
+    } on ApiException {
       rethrow;
     } finally {
       _token = null;
