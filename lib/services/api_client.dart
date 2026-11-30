@@ -47,10 +47,10 @@ class ApiClient {
     //   and Authorization ('Token $token')
     // - body: jsonEncode(project.toJson())
     final response = await _client.post(
-      _uri('/api/v1/projects'),
+      _uri('/api/v1/projects/'),
       headers: {
         'Accept' : 'application/json',
-        'Content-Type' : 'charset=UTF-8',
+        'Content-Type': 'application/json; charset=UTF-8',
         'Authorization' : 'Token $token',
       },
       body: jsonEncode(project.toJson())

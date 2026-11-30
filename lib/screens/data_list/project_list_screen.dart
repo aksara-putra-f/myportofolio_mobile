@@ -32,7 +32,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Section: Projects')),
+      appBar: AppBar(title: const Text('Project List')),
       drawer: const LeftDrawer(),
       body: FutureBuilder<List<Project>>(
         future: _projectsFuture,
@@ -87,18 +87,33 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
           // (showing project.title, project.techStack, and project.description)
           // and navigates to ProjectDetailScreen(project: project) on tap.
           return RefreshIndicator(
-            onRefresh: _reload, 
+            onRefresh: _reload,
             child: ListView.builder(
-              itemBuilder:(context, index) {
-                projects.map(
-                  (item) => ListTile(
-                    title: Text(item.projectName),
-                    onTap: () => ProjectDetailScreen(item),
-                  )
+              itemCount: projects.length,
+              itemBuilder: (context, index) {
+                final Project project = projects[index];
+
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: ListTile(
+                    title: Text(project.projectName),
+                    subtitle: Text(project.projectDescription),
+                    trailing: const Icon(Icons.arrow_forward_ios),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ProjectDetailScreen(project),
+                        ),
+                      );
+                    },
+                  ),
                 );
-                return null;
               },
-            )
+            ),
           );
         },
       ),
