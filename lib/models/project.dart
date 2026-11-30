@@ -22,13 +22,16 @@ class Project {
   final String? id;
   
   final String projectName;
+
+  @JsonKey(name: 'project_desc')
   final String projectDescription;
+  
   final String projectType;
 
   @JsonKey(defaultValue: '')
   final String media;
  
-  @JsonKey(defaultValue: '')
+  @JsonKey(name: "ext_link", defaultValue: '')
   final String projectUrl;
 
   Map<String, dynamic> toJson() => _$ProjectToJson(this);

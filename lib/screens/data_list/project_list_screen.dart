@@ -32,7 +32,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Achievements: Projects')),
+      appBar: AppBar(title: const Text('Section: Projects')),
       drawer: const LeftDrawer(),
       body: FutureBuilder<List<Project>>(
         future: _projectsFuture,
@@ -68,12 +68,37 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
           // TODO: When projects is empty, return a centered 'No projects found.' message
           // wrapped in RefreshIndicator + SingleChildScrollView(physics: AlwaysScrollableScrollPhysics())
           // so pull-to-refresh still works on an empty list.
+          if (projects.isEmpty) {
+            return RefreshIndicator(
+              onRefresh: _reload, 
+              child: SingleChildScrollView(
+                physics: AlwaysScrollableScrollPhysics(),
+                child: Center(
+                  child: Text(
+                    "No projects found"
+                  ),
+                ),
+              )
+            );
+          }
 
           // TODO: Return a RefreshIndicator (onRefresh: _reload) wrapping a
           // ListView.builder that renders a Card/ListTile for each project
           // (showing project.title, project.techStack, and project.description)
           // and navigates to ProjectDetailScreen(project: project) on tap.
-          return const SizedBox.shrink();
+          return RefreshIndicator(
+            onRefresh: _reload, 
+            child: ListView.builder(
+              itemBuilder:(context, index) {
+                projects.map(
+                  (item) => ListTile(
+                    title: Text(item.projectName),
+                    onTap: () => ProjectDetailScreen(item),
+                  )
+                );
+              },
+            )
+          );
         },
       ),
     );
